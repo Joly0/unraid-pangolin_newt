@@ -129,7 +129,7 @@ sync_binary() {
   [ -s "$BIN" ] || return 0
   cmp -s "$BIN" "$PERSIST" && return 0
   install -D -m 0755 "$BIN" "${PERSIST}.tmp" && mv -f "${PERSIST}.tmp" "$PERSIST"
-  log_marker "Newt self-updated to $("$BIN" --version 2>/dev/null | head -n1), saved to flash"
+  log_marker "Newt self-updated to $("$BIN" --version 2>/dev/null | grep -m1 -iE '^(newt version )?v?[0-9]+\.[0-9]+'), saved to flash"
 }
 
 # Launch Newt once and wait for it to report a healthy tunnel.

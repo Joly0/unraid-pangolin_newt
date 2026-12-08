@@ -25,7 +25,7 @@ $installed = is_file($bin);
 /* "newt --version" prints "Newt version 1.15.0"; keep just the number so the
  * status line reads the same way the CLI plugin's does. */
 $newtVer   = $installed
-           ? trim(preg_replace('/^Newt version\s*/i', '', (string)shell_exec("$bin --version 2>/dev/null | head -n1")))
+           ? trim(preg_replace('/^Newt version\s*/i', '', (string)shell_exec("$bin --version 2>/dev/null | grep -m1 -iE '^(newt version )?v?[0-9]+\\.[0-9]+'")))
            : _("not installed");
 
 /* rc.newt reports three states. "running" means the process is up but Newt's

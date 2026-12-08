@@ -4,7 +4,7 @@
 # plugin depends on, so an automated Newt bump can't silently ship a build that
 # breaks rc.newt or the settings page.
 #
-# Usage: tests/smoke-test.sh <path-to-newt-binary>
+# Usage: tests/smoke-test.sh <path-to-newt-binary> [expected-version]
 #
 # Exit status 0 = all required checks passed, non-zero = something the plugin
 # relies on is gone (Newt likely changed in a breaking way).
@@ -15,7 +15,8 @@
 #
 set -uo pipefail
 
-BIN="${1:?usage: smoke-test.sh <path-to-newt-binary>}"
+BIN="${1:?usage: smoke-test.sh <path-to-newt-binary> [expected-version]}"
+EXPECT="${2:-}"; EXPECT="${EXPECT#v}"
 [ -f "$BIN" ] || { echo "FAIL: binary not found at $BIN"; exit 1; }
 chmod +x "$BIN" 2>/dev/null || true
 
@@ -36,17 +37,21 @@ has_flag() {
   grep -qE "^[[:space:]]*--?${name}([[:space:]]|=|$)" <<<"$HELP"
 }
 
-# 1. The binary runs and reports a version. The settings page parses this, so
-#    the "Newt version X.Y.Z" shape matters, not just the exit status.
-if VER="$("$BIN" --version 2>&1 | head -n1)" && [ -n "$VER" ]; then
-  pass "'newt --version' runs -> ${VER}"
-  if grep -qiE '[0-9]+\.[0-9]+\.[0-9]+' <<<"$VER"; then
-    pass "version output contains a parseable version number"
-  else
-    bad "version output has no X.Y.Z number - the settings page cannot parse it"
-  fi
+# 1. The version can be read the same way the settings page, rc.newt and the
+#    .plg read it. Keep this regex identical to theirs. Newt may one day print
+#    banners or update notices around the version, so on any failure the raw
+#    output is dumped to show what changed.
+RAW="$("$BIN" --version 2>&1)"; rc=$?
+VER="$(grep -m1 -iE '^(newt version )?v?[0-9]+\.[0-9]+' <<<"$RAW")"
+NUM="$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' <<<"$VER" | head -n1)"
+if [ "$rc" -ne 0 ] || [ -z "$NUM" ]; then
+  bad "'newt --version' did not report a parsable version (exit $rc)"
+  printf '%s\n' '--- raw output ---' "$RAW" '------------------'
+elif [ -n "$EXPECT" ] && [ "$NUM" != "$EXPECT" ]; then
+  bad "'newt --version' parsed as '${NUM}', expected '${EXPECT}'"
+  printf '%s\n' '--- raw output ---' "$RAW" '------------------'
 else
-  bad "'newt --version' did not run"
+  pass "'newt --version' runs -> ${VER}"
 fi
 
 # 2. Flags rc.newt passes on every start. These are REQUIRED - if any is gone
