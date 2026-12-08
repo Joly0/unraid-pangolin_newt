@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
   <!ENTITY name        "pangolin_newt">
   <!ENTITY author      "Joly0">
-  <!ENTITY version     "2026.12.04">
-  <!ENTITY newtVersion "1.21.0">
+  <!ENTITY version     "2026.12.08">
+  <!ENTITY newtVersion "1.22.0">
   <!ENTITY gitURL      "https://github.com/&author;/unraid-&name;/raw/main">
   <!ENTITY pluginURL   "&gitURL;/&name;.plg">
-  <!ENTITY md5         "1b16d886961a8eb75f36d5fd795e84b5">
+  <!ENTITY md5         "f1a1ce6823a596da3bde4d4b8c634e29">
   <!ENTITY binURL      "https://github.com/fosrl/newt/releases/download/&newtVersion;/newt_linux_amd64">
   <!ENTITY plugin      "/boot/config/plugins/&name;">
   <!ENTITY emhttp      "/usr/local/emhttp/plugins/&name;">
@@ -26,6 +26,15 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" min="7.0.0" launch="Settings/PangolinNewt" icon="pangolin_newt.png" support="https://forums.unraid.net/topic/200209-plugin-pangolin-newt/">
 
 <CHANGES>
+
+###2026.12.08
+- Updated Newt to 1.22.0. Changes from Newt:
+  - Add support for scraping blueprints out of K8S annotations
+  - Add support for CIDR alises
+  - Fix large Docker container lists not working in Pangolin UI
+  - Fix overlapping resource port restrictions by merging them
+  - Improve DNS looking on nodes for thousands of sites
+  - Improve use route socket instead of subprocess commands on MacOS
 
 ###2026.12.04
 - Updated Newt to 1.21.0. Changes from Newt:
