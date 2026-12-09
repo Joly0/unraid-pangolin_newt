@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
   <!ENTITY name        "pangolin_newt">
   <!ENTITY author      "Joly0">
-  <!ENTITY version     "2026.12.08">
-  <!ENTITY newtVersion "1.22.0">
+  <!ENTITY version     "2026.12.09">
+  <!ENTITY newtVersion "1.22.1">
   <!ENTITY gitURL      "https://github.com/&author;/unraid-&name;/raw/main">
   <!ENTITY pluginURL   "&gitURL;/&name;.plg">
-  <!ENTITY md5         "f1a1ce6823a596da3bde4d4b8c634e29">
+  <!ENTITY md5         "6761a43d019ebd75907291ffdfaf02a6">
   <!ENTITY binURL      "https://github.com/fosrl/newt/releases/download/&newtVersion;/newt_linux_amd64">
   <!ENTITY plugin      "/boot/config/plugins/&name;">
   <!ENTITY emhttp      "/usr/local/emhttp/plugins/&name;">
@@ -26,6 +26,11 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" min="7.0.0" launch="Settings/PangolinNewt" icon="pangolin_newt.png" support="https://forums.unraid.net/topic/200209-plugin-pangolin-newt/">
 
 <CHANGES>
+
+###2026.12.09
+- Updated Newt to 1.22.1. Changes from Newt:
+  - Add support for env vars in all blueprints including annotations
+  - Add support for restricting k8s namespace with `KUBERNETES_NAMESPACE` and `--kubernetes-namespace`
 
 ###2026.12.08
 - Updated Newt to 1.22.0. Changes from Newt:
