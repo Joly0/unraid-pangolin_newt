@@ -2,11 +2,11 @@
 <!DOCTYPE PLUGIN [
   <!ENTITY name        "pangolin_newt">
   <!ENTITY author      "Joly0">
-  <!ENTITY version     "2026.12.11">
-  <!ENTITY newtVersion "1.22.2">
+  <!ENTITY version     "2026.12.29">
+  <!ENTITY newtVersion "1.23.0">
   <!ENTITY gitURL      "https://github.com/&author;/unraid-&name;/raw/main">
   <!ENTITY pluginURL   "&gitURL;/&name;.plg">
-  <!ENTITY md5         "0342f48ae90f3ec108a4e47ad2f4b634">
+  <!ENTITY md5         "7221df48a238f100f2c6b2140d77a878">
   <!ENTITY binURL      "https://github.com/fosrl/newt/releases/download/&newtVersion;/newt_linux_amd64">
   <!ENTITY plugin      "/boot/config/plugins/&name;">
   <!ENTITY emhttp      "/usr/local/emhttp/plugins/&name;">
@@ -26,6 +26,15 @@
 <PLUGIN name="&name;" author="&author;" version="&version;" pluginURL="&pluginURL;" min="7.0.0" launch="Settings/PangolinNewt" icon="pangolin_newt.png" support="https://forums.unraid.net/topic/200209-plugin-pangolin-newt/">
 
 <CHANGES>
+
+###2026.12.29
+- Updated Newt to 1.23.0. Changes from Newt:
+  - Fix reach IPv4 peers through NAT64 in SharedBind
+  - Fix crashing when invalid WireGuard keys are received
+  - Fix set the MTU on the Wintun adapter on Windows
+  - Improve skip installation when current Newt version is up to date
+  - Improve pick one address family for exit nodes by route
+  - Improve prefer native IPv6 over a CLAT and re-resolve exit nodes on demand
 
 ###2026.12.11
 - Updated Newt to 1.22.2. Changes from Newt:
